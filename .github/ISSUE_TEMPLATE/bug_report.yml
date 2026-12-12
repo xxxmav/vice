@@ -1,0 +1,88 @@
+name: Bug or crash
+description: Report a bug, crash, texture issue, or performance regression in VICE.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include your hardware details and log files so the issue can be reproduced and diagnosed quickly.
+
+        **Before posting:** open **PC Setup** in the VICE launcher and apply the recommended fixes (System Managed pagefile, GPU selection, and VRAM preset). Both **NVIDIA RTX** and **AMD Radeon** GPUs are supported.
+
+  - type: input
+    id: version
+    attributes:
+      label: VICE version
+      description: Version or release tag shown in the launcher sidebar.
+      placeholder: v1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card and VRAM
+      placeholder: RTX 5050 Laptop 8 GB / RX 7600M XT 8 GB
+    validations:
+      required: true
+
+  - type: input
+    id: driver
+    attributes:
+      label: GPU driver version
+      description: NVIDIA GeForce or AMD Adrenalin driver version.
+      placeholder: "572.x / Adrenalin 25.x"
+    validations:
+      required: true
+
+  - type: input
+    id: cpu-ram
+    attributes:
+      label: CPU and RAM
+      placeholder: Core i7 / Ryzen 7, 16 GB RAM
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: console
+    attributes:
+      label: Console profile
+      options:
+        - Series S
+        - Series X
+    validations:
+      required: true
+
+  - type: input
+    id: settings
+    attributes:
+      label: Resolution, upscaler and frame rate target
+      placeholder: 1920x1080, DLSS/FSR Balanced, 30 FPS
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe what occurred and include any exit code or error dialog text.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Attach `launcher.log` (**Console -> Open Logs Folder**) and `<data_dir>\7952987A\crashes.log` if available.
+      placeholder: Drop launcher.log and crashes.log here
+    validations:
+      required: false

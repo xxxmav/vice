@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest an improvement, preset, or hardware fix for VICE.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the improvement and target hardware/scenario.
+    validations:
+      required: true
